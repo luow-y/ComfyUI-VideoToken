@@ -35,8 +35,22 @@ Restart ComfyUI, create a pay-as-you-go API key at **[video-token.cc/keys](https
 python3 test_nodes.py
 ```
 
+## Real 5-Second 720p Clip Cost (Zero Monthly Fee · $1 Start)
+
+| Model | Model ID | 720p / sec | 5s 720p Clip | Discount vs Official |
+| --- | --- | :---: | :---: | --- |
+| **Alibaba Wan 3.0** | `wan3.0-video` | `$0.045/s` | **`$0.23`** | **55% OFF** official Alibaba Cloud list |
+| **Alibaba HappyWan (Wan 4.0)** | `happywan` | `$0.05/s` | **`$0.25`** | **50% OFF** · 4–45s single-pass, 70 refs |
+| **Seedance 2.5 Flash** | `seedance-2-5-flash` | `$0.0756/s` | **`$0.38`** | **50% OFF** BytePlus official USD |
+| **Seedance 2.5 Pro** | `seedance-2-5` | `$0.1156/s` | **`$0.58`** | **50% OFF** · 480p–4K + Draft Mode |
+
+> Failed or rejected tasks auto-refund **100%** to your USD wallet. Balances never expire.
+
 ## Links & Guides
 - **Website & Live Pricing**: https://video-token.cc/models
+- **Image-to-Video API Solution**: https://video-token.cc/solutions/image-to-video-api
+- **Bulk AI Video & B-Roll Generator**: https://video-token.cc/solutions/bulk-video-generator
+- **Product Photo to Video (E-Commerce)**: https://video-token.cc/solutions/product-photo-to-video
 - **Free AI Video API Cost Calculator**: https://video-token.cc/tools/ai-video-api-cost-calculator
 - **ComfyUI Wan 3.0 & Seedance 2.5 Guide**: https://video-token.cc/blog/comfyui-wan-3-seedance-2-5-api-nodes-50-off-guide
 - **Full Examples, n8n Templates & MCP Server**: https://github.com/luow-y/videotoken-api-examples
