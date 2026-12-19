@@ -2,6 +2,7 @@
 
 Zero-VRAM MIT open-source **ComfyUI** custom nodes for the **[VideoToken](https://video-token.cc)** AI Video Generation API:
 
+- **NEW — ByteDance Seedance 2.6 & 2.6 Flash** (`seedance-2-6` & `seedance-2-6-flash` · **50% OFF official BytePlus USD**: `720p/1080p/Native 4K`, 4–30s, up to 50 multimodal refs, Edit & Extend)
 - **Alibaba Wan 3.0 / Prime** (`wan3.0-video` · **55% OFF official**: `$0.0225 / $0.045 / $0.09` per sec, 2–30s native audio, reference image/video & anime)
 - **Alibaba HappyWan / HappyHorse 1.0 & 1.1** (`happywan` · **50% OFF official**: `$0.025 / $0.05 / $0.10` per sec, 4–45s single-pass video, up to 70 references)
 - **ByteDance Seedance 2.5 / Flash** (`seedance-2-5` & `seedance-2-5-flash` · **50% OFF official**: 480p–4K, 480p→1080p/4K Draft Mode, prompt-driven Video Edit & Extend)
@@ -12,8 +13,8 @@ Zero-VRAM MIT open-source **ComfyUI** custom nodes for the **[VideoToken](https:
 | Node Name | Models | Highlights |
 | --- | --- | --- |
 | **VideoToken: Alibaba Wan 3.0 / HappyWan (55% / 50% OFF)** | `wan3.0-video`, `wan3.0-video-prime`, `happywan` | 480p–1080p, 2–45s native audio, `first_frame_url`, `reference_video_url`, zero VRAM |
-| **VideoToken: Seedance 2.5 / Flash (50% OFF)** | `seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0` | 480p–4K, first/last frames, 480p Draft Mode → 1080p/4K promotion |
-| **VideoToken: Seedance 2.5 Video Edit / Extend** | `seedance-2-5*`, `doubao-seedance-2-5-260628` | `omni_reference_task_type: "edit" \| "extend"`, auto-downloads MP4 |
+| **VideoToken: Seedance 2.6 / 2.5 / Flash (50% OFF)** | `seedance-2-6`, `seedance-2-6-flash`, `seedance-2-5`, `seedance-2-5-flash`, `seedance-2-0` | Seedance 2.6 (720p–4K, 4–30s, 50 refs) & Seedance 2.5 (480p–4K + Draft Mode) |
+| **VideoToken: Seedance 2.6 / 2.5 Video Edit / Extend** | `seedance-2-6*`, `seedance-2-5*`, `doubao-seedance-2-5-260628` | `omni_reference_task_type: "edit" \| "extend"`, auto-downloads MP4 |
 | **VideoToken: Live USD Pricing (No Auth)** | Live catalog (`GET /api/pricing`) | Check live USD rates right inside ComfyUI without an API key |
 
 ## Installation
@@ -39,6 +40,8 @@ python3 test_nodes.py
 
 | Model | Model ID | 720p / sec | 5s 720p Clip | Discount vs Official |
 | --- | --- | :---: | :---: | --- |
+| **NEW · Seedance 2.6 Flash** | `seedance-2-6-flash` | `$0.07992/s` | **`$0.40`** | **50% OFF** BytePlus official (`1080p $0.19926/s`, 4–30s, 20 refs) |
+| **NEW · Seedance 2.6 Flagship** | `seedance-2-6` | `$0.12204/s` | **`$0.61`** | **50% OFF** BytePlus official (`1080p $0.30132/s`, `4K $0.486/s`, 50 refs) |
 | **Alibaba Wan 3.0** | `wan3.0-video` | `$0.045/s` | **`$0.23`** | **55% OFF** official Alibaba Cloud list |
 | **Alibaba HappyWan (Wan 4.0)** | `happywan` | `$0.05/s` | **`$0.25`** | **50% OFF** · 4–45s single-pass, 70 refs |
 | **Seedance 2.5 Flash** | `seedance-2-5-flash` | `$0.0756/s` | **`$0.38`** | **50% OFF** BytePlus official USD |
@@ -47,6 +50,8 @@ python3 test_nodes.py
 > Failed or rejected tasks auto-refund **100%** to your USD wallet. Balances never expire.
 
 ## Links & Guides
+- **Seedance 2.6 50%-OFF Pricing & Calculator**: https://video-token.cc/compare/seedance-2-6-api-pricing
+- **Seedance 2.6 Python / cURL / n8n Guide**: https://video-token.cc/blog/seedance-2-6-api-python-curl-guide
 - **Website & Live Pricing**: https://video-token.cc/models
 - **Image-to-Video API Solution**: https://video-token.cc/solutions/image-to-video-api
 - **Bulk AI Video & B-Roll Generator**: https://video-token.cc/solutions/bulk-video-generator

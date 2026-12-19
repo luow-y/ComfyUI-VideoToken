@@ -171,11 +171,21 @@ def build_seedance_payload(
         "resolution": "480p" if draft_mode else resolution,
         "ratio": ratio,
         "duration": int(duration),
-        "generate_audio": bool(generate_audio),
         "content": content,
     }
-    if draft_mode:
-        payload["draft"] = True
+    if model.startswith("seedance-2-6"):
+        if draft_mode:
+            raise ValueError(f"{model} does not support draft_mode; use seedance-2-5 for 480p Draft Mode.")
+        if resolution == "480p":
+            raise ValueError(f"{model} starts at 720p (480p is not supported).")
+        if model == "seedance-2-6-flash" and resolution == "4k":
+            raise ValueError("seedance-2-6-flash supports 720p and 1080p only (use seedance-2-6 for native 4K).")
+        if ratio == "adaptive":
+            raise ValueError(f"{model} requires an explicit aspect ratio (16:9, 9:16, 4:3, 3:4, 1:1, or 21:9).")
+    else:
+        payload["generate_audio"] = bool(generate_audio)
+        if draft_mode:
+            payload["draft"] = True
     return payload
 
 
@@ -199,7 +209,7 @@ class VideoTokenSeedance25Node:
                         "default": "Cinematic studio commercial macro shot of an obsidian luxury watch emerging from dark water, golden rim light, slow dolly push-in. Audio: subtle water ripple and resonant bass swell.",
                     },
                 ),
-                "model": (["seedance-2-5", "seedance-2-5-flash", "seedance-2-0"], {"default": "seedance-2-5"}),
+                "model": (["seedance-2-6", "seedance-2-6-flash", "seedance-2-5", "seedance-2-5-flash", "seedance-2-0"], {"default": "seedance-2-6"}),
                 "resolution": (["480p", "720p", "1080p", "4k"], {"default": "720p"}),
                 "ratio": (["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], {"default": "16:9"}),
                 "duration": ("INT", {"default": 5, "min": 4, "max": 30, "step": 1}),
@@ -292,7 +302,7 @@ class VideoTokenSeedanceEditExtendNode:
                         "default": "Edit @视频1: change lighting to warm golden-hour sunset while keeping camera movement and subject identity unchanged.",
                     },
                 ),
-                "model": (["seedance-2-5", "seedance-2-5-flash", "doubao-seedance-2-5-260628"], {"default": "seedance-2-5"}),
+                "model": (["seedance-2-6", "seedance-2-6-flash", "seedance-2-5", "seedance-2-5-flash", "doubao-seedance-2-5-260628"], {"default": "seedance-2-6"}),
                 "resolution": (["480p", "720p", "1080p", "4k"], {"default": "720p"}),
                 "ratio": (["adaptive", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], {"default": "adaptive"}),
                 "duration": ("INT", {"default": 5, "min": -1, "max": 30, "step": 1}),
@@ -335,18 +345,27 @@ class VideoTokenSeedanceEditExtendNode:
             prefix = "Edit @视频1: " if task_type == "edit" else "Extend @视频1: "
             text = prefix + text
 
+        is_26 = model.startswith("seedance-2-6")
+        if is_26:
+            if resolution == "480p":
+                raise ValueError(f"{model} starts at 720p (480p is not supported).")
+            if model == "seedance-2-6-flash" and resolution == "4k":
+                raise ValueError("seedance-2-6-flash supports 720p and 1080p only.")
+            if ratio == "adaptive":
+                ratio = "16:9"
         payload = {
             "model": model,
             "resolution": resolution,
             "ratio": ratio,
             "duration": int(duration),
-            "generate_audio": bool(generate_audio),
             "omni_reference_task_type": task_type,
             "content": [
                 {"type": "text", "text": text},
                 {"type": "video_url", "role": "reference_video", "video_url": {"url": ref_url}},
             ],
         }
+        if not is_26:
+            payload["generate_audio"] = bool(generate_audio)
         headers = {
             "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
